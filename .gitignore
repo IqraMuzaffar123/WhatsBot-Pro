@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+node_modules/
+.next/
+chroma_data/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
