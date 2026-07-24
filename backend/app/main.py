@@ -3,13 +3,14 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
+from app.database import init_db, close_db
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Startup: connections initialized in later tasks
+    await init_db()
     yield
-    # Shutdown: cleanup in later tasks
+    await close_db()
 
 
 app = FastAPI(title="WhatsBot Pro", lifespan=lifespan)
