@@ -6,6 +6,7 @@ from app.config import settings
 from app.database import init_db, close_db
 from app.services.queue import init_redis, close_redis
 from app.services.twilio_client import init_twilio
+from app.services.ai_engine import init_openai
 
 
 @asynccontextmanager
@@ -13,6 +14,7 @@ async def lifespan(app: FastAPI):
     await init_db()
     await init_redis()
     init_twilio()
+    init_openai()
     yield
     await close_redis()
     await close_db()
