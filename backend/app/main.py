@@ -32,7 +32,10 @@ app.add_middleware(
 
 
 from app.routers.webhook import router as webhook_router
+from app.routers.conversations import router as conversations_router
+
 app.include_router(webhook_router)
+app.include_router(conversations_router)
 
 
 @app.get("/health")
