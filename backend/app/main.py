@@ -5,12 +5,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
 from app.database import init_db, close_db
 from app.services.queue import init_redis, close_redis
+from app.services.twilio_client import init_twilio
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await init_db()
     await init_redis()
+    init_twilio()
     yield
     await close_redis()
     await close_db()
@@ -25,6 +27,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+from app.routers.webhook import router as webhook_router
+app.include_router(webhook_router)
 
 
 @app.get("/health")
