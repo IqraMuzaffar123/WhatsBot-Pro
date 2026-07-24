@@ -1,5 +1,5 @@
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
@@ -36,10 +36,29 @@ app.add_middleware(
 from app.routers.webhook import router as webhook_router
 from app.routers.conversations import router as conversations_router
 from app.routers.documents import router as documents_router
+from app.routers.bookings import router as bookings_router
+from app.routers.bot_config import router as config_router
+from app.routers.analytics import router as analytics_router
 
 app.include_router(webhook_router)
 app.include_router(conversations_router)
 app.include_router(documents_router)
+app.include_router(bookings_router)
+app.include_router(config_router)
+app.include_router(analytics_router)
+
+
+from app.services.websocket import connect, disconnect
+
+
+@app.websocket("/ws/live")
+async def websocket_endpoint(ws: WebSocket):
+    await connect(ws)
+    try:
+        while True:
+            await ws.receive_text()
+    except WebSocketDisconnect:
+        await disconnect(ws)
 
 
 @app.get("/health")
