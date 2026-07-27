@@ -5,6 +5,7 @@ from uuid import UUID
 
 from app.database import get_pool, init_db, close_db
 from app.services.queue import init_redis, close_redis, dequeue_message
+from app.services.rag_service import init_chroma
 from app.services.session import save_message_to_session, get_session_messages
 from app.services.ai_engine import generate_response, init_openai
 from app.services.twilio_client import send_whatsapp_message, init_twilio
@@ -123,6 +124,7 @@ async def worker_loop():
     await init_redis()
     init_twilio()
     init_openai()
+    init_chroma()
     logger.info("Worker ready. Listening for messages...")
 
     try:
