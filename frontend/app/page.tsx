@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
 import StatsCards from "@/components/dashboard/StatsCards";
 import LiveFeed from "@/components/dashboard/LiveFeed";
+import LanguageDonut from "@/components/LanguageDonut";
 
 export default function DashboardPage() {
   const [analytics, setAnalytics] = useState<any>(null);
@@ -23,10 +24,18 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-100">Dashboard</h1>
-        <p className="text-slate-400 text-sm">WhatsBot Pro Overview</p>
+        <h1 className="text-[32px] font-bold text-slate-100">Dashboard</h1>
+        <p className="text-slate-400 text-[17px]">WhatsBot Pro Overview</p>
       </div>
       {analytics && <StatsCards stats={stats} />}
+      {analytics && (
+        <div className="max-w-xs">
+          <LanguageDonut
+            languageBreakdown={analytics.language_breakdown ?? {}}
+            totalMessages={analytics.total_messages ?? 0}
+          />
+        </div>
+      )}
       <LiveFeed />
     </div>
   );
