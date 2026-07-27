@@ -31,14 +31,14 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6 max-w-2xl">
       <div>
-        <h1 className="text-2xl font-bold text-slate-100">Bot Settings</h1>
-        <p className="text-slate-400 text-sm">
+        <h1 className="text-[32px] font-bold text-slate-100">Bot Settings</h1>
+        <p className="text-slate-400 text-[17px]">
           Configure your WhatsApp AI assistant
         </p>
       </div>
       <div className="space-y-4">
         <div>
-          <label className="text-sm text-slate-400 block mb-1">
+          <label className="text-[15px] text-slate-400 block mb-1">
             Business Name
           </label>
           <input
@@ -46,11 +46,11 @@ export default function SettingsPage() {
             onChange={(e) =>
               setConfig({ ...config, business_name: e.target.value })
             }
-            className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-emerald-500"
+            className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-[16px] text-slate-200 focus:outline-none focus:border-emerald-500"
           />
         </div>
         <div>
-          <label className="text-sm text-slate-400 block mb-1">
+          <label className="text-[15px] text-slate-400 block mb-1">
             System Prompt
           </label>
           <textarea
@@ -59,11 +59,11 @@ export default function SettingsPage() {
               setConfig({ ...config, system_prompt: e.target.value })
             }
             rows={4}
-            className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-emerald-500"
+            className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-[16px] text-slate-200 focus:outline-none focus:border-emerald-500"
           />
         </div>
         <div>
-          <label className="text-sm text-slate-400 block mb-1">
+          <label className="text-[15px] text-slate-400 block mb-1">
             Personality
           </label>
           <select
@@ -71,7 +71,7 @@ export default function SettingsPage() {
             onChange={(e) =>
               setConfig({ ...config, personality: e.target.value })
             }
-            className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"
+            className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-[16px] text-slate-200"
           >
             <option value="friendly">Friendly</option>
             <option value="professional">Professional</option>
@@ -79,7 +79,7 @@ export default function SettingsPage() {
           </select>
         </div>
         <div>
-          <label className="text-sm text-slate-400 block mb-1">
+          <label className="text-[15px] text-slate-400 block mb-1">
             Escalation Threshold (
             {(config.escalation_threshold * 100).toFixed(0)}%)
           </label>
@@ -107,14 +107,14 @@ export default function SettingsPage() {
             }
             className="rounded"
           />
-          <label className="text-sm text-slate-300">
+          <label className="text-[15px] text-slate-300">
             Enable booking collection
           </label>
         </div>
         <button
           onClick={handleSave}
           disabled={saving}
-          className="bg-emerald-500 text-slate-950 px-6 py-2 rounded-lg font-medium text-sm hover:bg-emerald-400 disabled:opacity-50"
+          className="bg-emerald-500 text-slate-950 px-6 py-2 rounded-lg font-medium text-[15px] hover:bg-emerald-400 disabled:opacity-50"
         >
           {saving ? "Saving..." : "Save Settings"}
         </button>

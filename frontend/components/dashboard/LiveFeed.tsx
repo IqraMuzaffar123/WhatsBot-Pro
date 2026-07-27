@@ -24,16 +24,16 @@ export default function LiveFeed() {
 
   return (
     <div className="bg-slate-900 rounded-xl p-4 border border-slate-800">
-      <div className="text-sm text-slate-400 mb-3 flex items-center gap-2">
+      <div className="text-[16px] text-slate-400 mb-3 flex items-center gap-2">
         <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
         Live Message Feed
       </div>
       <div className="space-y-2 max-h-80 overflow-y-auto">
         {items.length === 0 && (
-          <div className="text-slate-600 text-sm">Waiting for messages...</div>
+          <div className="text-slate-600 text-[16px]">Waiting for messages...</div>
         )}
         {items.map((item, i) => (
-          <div key={i} className="text-sm">
+          <div key={i} className="text-[16px]">
             <span className={item.direction === "inbound" ? "text-emerald-400" : "text-blue-400"}>
               {item.direction === "inbound" ? "IN" : "OUT"}
             </span>{" "}

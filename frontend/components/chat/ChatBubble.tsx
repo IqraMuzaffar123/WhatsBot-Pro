@@ -21,9 +21,9 @@ export default function ChatBubble({
             : "bg-emerald-900 rounded-br-sm text-emerald-50"
         }`}
       >
-        <p className="text-sm">{body}</p>
+        <p className="text-[16px]">{body}</p>
         <div className="flex items-center gap-2 mt-1">
-          <span className="text-xs text-slate-500">
+          <span className="text-[13px] text-slate-500">
             {new Date(created_at).toLocaleTimeString([], {
               hour: "2-digit",
               minute: "2-digit",
@@ -31,7 +31,7 @@ export default function ChatBubble({
           </span>
           {sender === "ai" && confidence !== undefined && (
             <span
-              className={`text-xs ${
+              className={`text-[13px] ${
                 confidence > 0.7
                   ? "text-emerald-500"
                   : confidence > 0.4
@@ -42,8 +42,8 @@ export default function ChatBubble({
               {(confidence * 100).toFixed(0)}%
             </span>
           )}
-          {sender === "human" && <span className="text-xs text-blue-400">👤</span>}
-          {sender === "ai" && <span className="text-xs text-emerald-400">🤖</span>}
+          {sender === "human" && <span className="text-[13px] text-blue-400">👤</span>}
+          {sender === "ai" && <span className="text-[13px] text-emerald-400">🤖</span>}
         </div>
       </div>
     </div>

@@ -69,26 +69,26 @@ export default function ChatView({ conversationId }: { conversationId: string })
           <div className="font-medium text-slate-200">
             {conv.contact_name || conv.phone}
           </div>
-          <div className="text-xs text-emerald-400">● {conv.phone}</div>
+          <div className="text-[13px] text-emerald-400">● {conv.phone}</div>
         </div>
         <div className="flex gap-2">
           {conv.mode === "ai" ? (
             <button
               onClick={handleTakeover}
-              className="text-xs bg-orange-900 text-orange-300 px-3 py-1.5 rounded-lg hover:bg-orange-800"
+              className="text-[15px] bg-orange-900 text-orange-300 px-3 py-1.5 rounded-lg hover:bg-orange-800"
             >
               Take Over
             </button>
           ) : (
             <button
               onClick={handleRelease}
-              className="text-xs bg-emerald-900 text-emerald-300 px-3 py-1.5 rounded-lg hover:bg-emerald-800"
+              className="text-[15px] bg-emerald-900 text-emerald-300 px-3 py-1.5 rounded-lg hover:bg-emerald-800"
             >
               Release to AI
             </button>
           )}
           <span
-            className={`text-xs px-3 py-1.5 rounded-lg ${
+            className={`text-[13px] px-3 py-1.5 rounded-lg ${
               conv.mode === "human"
                 ? "bg-blue-900 text-blue-300"
                 : "bg-emerald-900 text-emerald-300"
@@ -111,11 +111,11 @@ export default function ChatView({ conversationId }: { conversationId: string })
             onChange={(e) => setReplyText(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleReply()}
             placeholder="Type a reply..."
-            className="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-emerald-500"
+            className="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-[16px] text-slate-200 focus:outline-none focus:border-emerald-500"
           />
           <button
             onClick={handleReply}
-            className="bg-emerald-500 text-slate-950 px-4 py-2 rounded-lg font-medium text-sm hover:bg-emerald-400"
+            className="bg-emerald-500 text-slate-950 px-4 py-2 rounded-lg font-medium text-[15px] hover:bg-emerald-400"
           >
             Send
           </button>

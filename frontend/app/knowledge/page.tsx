@@ -14,8 +14,8 @@ export default function KnowledgePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-100">Knowledge Base</h1>
-        <p className="text-slate-400 text-sm">Upload documents for the bot to learn from</p>
+        <h1 className="text-[32px] font-bold text-slate-100">Knowledge Base</h1>
+        <p className="text-slate-400 text-[17px]">Upload documents for the bot to learn from</p>
       </div>
       <UploadZone onUploaded={loadDocs} />
       <DocList documents={documents} onDeleted={loadDocs} />

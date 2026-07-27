@@ -31,7 +31,7 @@ export default function UploadZone({ onUploaded }: { onUploaded: () => void }) {
       <div className="text-slate-300 font-medium">
         {uploading ? "Uploading..." : "Drop PDF, DOCX, or TXT here"}
       </div>
-      <div className="text-slate-500 text-sm mt-1">or click to browse</div>
+      <div className="text-slate-500 text-[17px] mt-1">or click to browse</div>
       <input
         type="file"
         accept=".pdf,.docx,.txt"

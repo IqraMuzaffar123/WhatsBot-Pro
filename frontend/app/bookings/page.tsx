@@ -29,13 +29,13 @@ export default function BookingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-100">Bookings</h1>
-        <p className="text-slate-400 text-sm">Appointments collected via WhatsApp</p>
+        <h1 className="text-[32px] font-bold text-slate-100">Bookings</h1>
+        <p className="text-slate-400 text-[17px]">Appointments collected via WhatsApp</p>
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+        <table className="w-full text-[16px]">
           <thead>
-            <tr className="border-b border-slate-800 text-left text-slate-400">
+            <tr className="border-b border-slate-800 text-left text-slate-400 text-[14px] uppercase">
               <th className="pb-2 pr-4">Customer</th>
               <th className="pb-2 pr-4">Service</th>
               <th className="pb-2 pr-4">Date</th>
@@ -53,7 +53,7 @@ export default function BookingsPage() {
                 <td className="py-3 pr-4 text-slate-300">{b.preferred_time || "—"}</td>
                 <td className="py-3 pr-4">
                   <span
-                    className={`text-xs px-2 py-1 rounded ${
+                    className={`text-[13px] px-2 py-1 rounded ${
                       b.status === "confirmed"
                         ? "bg-emerald-900 text-emerald-300"
                         : b.status === "cancelled"
@@ -69,13 +69,13 @@ export default function BookingsPage() {
                     <>
                       <button
                         onClick={() => updateStatus(b.id, "confirmed")}
-                        className="text-xs text-emerald-400 hover:text-emerald-300"
+                        className="text-[15px] text-emerald-400 hover:text-emerald-300"
                       >
                         Confirm
                       </button>
                       <button
                         onClick={() => updateStatus(b.id, "cancelled")}
-                        className="text-xs text-red-400 hover:text-red-300"
+                        className="text-[15px] text-red-400 hover:text-red-300"
                       >
                         Cancel
                       </button>

@@ -18,11 +18,11 @@ export default function DocList({ documents, onDeleted }: { documents: Doc[]; on
           <div className="flex items-center gap-3">
             <span className="text-lg">{doc.file_type === "pdf" ? "📄" : doc.file_type === "docx" ? "📝" : "📃"}</span>
             <div>
-              <div className="text-sm text-slate-200">{doc.filename}</div>
-              <div className="text-xs text-slate-500">{doc.chunk_count} chunks • {doc.status}</div>
+              <div className="text-[16px] text-slate-200">{doc.filename}</div>
+              <div className="text-[13px] text-slate-500">{doc.chunk_count} chunks • {doc.status}</div>
             </div>
           </div>
-          <button onClick={() => handleDelete(doc.id)} className="text-xs text-red-400 hover:text-red-300">Delete</button>
+          <button onClick={() => handleDelete(doc.id)} className="text-[13px] text-red-400 hover:text-red-300">Delete</button>
         </div>
       ))}
     </div>

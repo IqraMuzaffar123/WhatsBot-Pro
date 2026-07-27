@@ -15,7 +15,7 @@ export default function ContactList({
       <div className="p-3">
         <input
           placeholder="🔍 Search contacts..."
-          className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-300 placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+          className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-[16px] text-slate-300 placeholder-slate-500 focus:outline-none focus:border-emerald-500"
         />
       </div>
       <div className="overflow-y-auto flex-1">
@@ -30,21 +30,21 @@ export default function ContactList({
             }`}
           >
             <div className="flex justify-between items-start">
-              <div className="text-sm font-medium text-slate-200">
+              <div className="text-[16px] font-medium text-slate-200">
                 {conv.contact_name || conv.phone || "Unknown"}
               </div>
               {conv.status === "escalated" && (
-                <span className="text-xs bg-red-900 text-red-300 px-2 py-0.5 rounded">
+                <span className="text-[13px] bg-red-900 text-red-300 px-2 py-0.5 rounded">
                   !
                 </span>
               )}
             </div>
-            <div className="text-xs text-slate-500 mt-1 truncate">
+            <div className="text-[13px] text-slate-500 mt-1 truncate">
               {conv.last_message}
             </div>
             <div className="flex items-center gap-2 mt-1">
               <span
-                className={`text-xs ${
+                className={`text-[13px] ${
                   conv.mode === "human" ? "text-blue-400" : "text-emerald-400"
                 }`}
               >
